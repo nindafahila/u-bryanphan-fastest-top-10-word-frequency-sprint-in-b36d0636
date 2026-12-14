@@ -22,8 +22,10 @@ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 const POW = [1, 32, 1024, 32768, 1048576, 33554432, 1073741824,
   34359738368, 1099511627776, 35184372088832, 1125899906842624];
 
-const name = readdirSync('/input')[0];
-const buf = readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = readdirSync(inDir)[0];
+const buf = readFileSync(inDir + '/' + name);
 const n = buf.length;
 
 // Hash table sized from the input length; grows if distinct words demand it.
@@ -150,5 +152,5 @@ if (longWords.size) {
 }
 
 const id = name.endsWith('.in') ? name.slice(0, -3) : name;
-writeFileSync('/output/' + id + '.out',
+writeFileSync(outDir + '/' + id + '.out',
   out.map((x) => x[1] + ' ' + x[0]).join('\n') + (out.length ? '\n' : ''));
